@@ -8,6 +8,7 @@ import FoodPickerModal from './components/FoodPickerModal'
 import AfterDinnerModal from './components/AfterDinnerModal'
 import MoviePickerModal from './components/MoviePickerModal'
 import SuccessModal from './components/SuccessModal'
+import TextForKids from './components/TextForKids'
 import './App.css'
 
 function App() {
@@ -26,7 +27,7 @@ function App() {
         : 'modal-overlay'
 
   return (
-    <div className="page">
+  /* <div className="page">
       <HeartsBackground />
 
       <div className={overlayClass}>
@@ -100,7 +101,11 @@ function App() {
           />
         )}
       </div>
-    </div>
+    </div> */
+
+    <>
+      <TextForKids />
+    </>
   )
 }
 
