@@ -165,7 +165,7 @@ title: 'Süßer die Glocken nie klingen',
 author: '',
 verses: [
   `Süßer die Glocken nie klingen 
-  als zu der Weih nachtszeit.
+  als zu der Weihnachtszeit.
   Süßer die Glocken nie klingen ’s 
   ist, als ob Engelein singen 
   wieder von Frieden und Freud, 
