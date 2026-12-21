@@ -20,4 +20,4 @@ export default function Modal({
       {children}
     </div>
   )
-}
+} 
