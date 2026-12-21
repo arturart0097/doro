@@ -1,112 +1,102 @@
-import { useState } from 'react'
-import HeartsBackground from './components/HeartsBackground'
-import AskModal from './components/AskModal'
-import CelebrationModal from './components/CelebrationModal'
-import DatePickerModal from './components/DatePickerModal'
-import TimePickerModal from './components/TimePickerModal'
-import FoodPickerModal from './components/FoodPickerModal'
-import AfterDinnerModal from './components/AfterDinnerModal'
-import MoviePickerModal from './components/MoviePickerModal'
-import SuccessModal from './components/SuccessModal'
-import TextForKids from './components/TextForKids'
-import './App.css'
+import './App.css';
 
-function App() {
-  const [step, setStep] = useState('ask')
-  const [selectedDate, setSelectedDate] = useState(null)
-  const [selectedTime, setSelectedTime] = useState(null)
-  const [selectedFood, setSelectedFood] = useState(null)
-  const [selectedPlace, setSelectedPlace] = useState(null)
-  const [selectedMovie, setSelectedMovie] = useState(null)
+const songs = [
+  {
+    title: 'ES IST FÜR UNS EINE ZEIT ANGEKOMMEN',
+    
+    author: 'Rolf und die Winterlandkinder Musik: Volksweise, Text: P. Hermann',
+    
+    verses: [`Es ist für uns eine Zeit angekommen, 
+    die bringt uns eine große Freud. Es ist für uns eine Zeit angekommen,
+     die bringt uns eine große Freud.`,
+    
+    `Übers schneebeglänzte Feld
+    wandern wir, wandern wir
+    durch die weite, weiße Welt.`,
+    
+    `Es schlafen Bächlein und See unterm Eise,
+    es träumt der Wald einen tiefen Traum.`]
+    },
+{
+title: 'LEISE RIESELT DER SCHNEE',
+author: 'Volksweise | Bearbeitung: John O’Brien Docker / Rolf Zuckowski',
+verses: []
+},
+{
+title: 'IHR KINDERLEIN KOMMET',
+author: 'Volksweise | Bearbeitung: J. O’Brien Docker / R. Zuckowski',
+verses: []
+},
+{
+title: 'O DU FRÖHLICHE',
+author: '',
+verses: []
+},
+{
+title: 'ALLE JAHRE WIEDER',
+author: 'Text: Wilhelm Hey | Musik: Friedrich Silcher',
+verses: []
+},
+{
+title: 'KLING GLÖCKCHEN',
+author: '',
+verses: []
+},
+{
+title: 'SÜSSER DIE GLOCKEN NIE KLINGEN',
+author: '',
+verses: []
+},
+{
+title: 'IN DER WEIHNACHTSBÄCKEREI',
+author: 'Musik und Text: Rolf Zuckowski',
+verses: []
+},
+{
+title: 'FELIZ NAVIDAD',
+author: '',
+verses: []
+},
+{
+title: 'STILLE NACHT, HEILIGE NACHT',
+author: '',
+verses: []
+}
+];
 
-  const overlayClass =
-    step === 'movie'
-      ? 'modal-overlay modal-overlay--extra-wide'
-      : step === 'date' || step === 'time' || step === 'food' || step === 'place'
-        ? 'modal-overlay modal-overlay--wide'
-        : 'modal-overlay'
+function Song({ song }) {
+return (
+<article className="song">
+<h2 className="song-title">
+{song.title}
+</h2>
 
-  return (
-  /* <div className="page">
-      <HeartsBackground />
+  {song.author && (
+    <p className="song-author">
+      {song.author}
+    </p>
+  )}
 
-      <div className={overlayClass}>
-        {step === 'ask' && (
-          <AskModal key="ask" onYes={() => setStep('celebrate')} />
-        )}
-        {step === 'celebrate' && (
-          <CelebrationModal
-            key="celebrate"
-            onContinue={() => setStep('date')}
-          />
-        )}
-        {step === 'date' && (
-          <DatePickerModal
-            key="date"
-            onConfirm={(date) => {
-              setSelectedDate(date)
-              setStep('time')
-            }}
-          />
-        )}
-        {step === 'time' && (
-          <TimePickerModal
-            key="time"
-            onConfirm={(time) => {
-              setSelectedTime(time)
-              setStep('food')
-            }}
-          />
-        )}
-        {step === 'food' && (
-          <FoodPickerModal
-            key="food"
-            onConfirm={(food) => {
-              setSelectedFood(food)
-              setStep('place')
-            }}
-          />
-        )}
-        {step === 'place' && (
-          <AfterDinnerModal
-            key="place"
-            onConfirm={(place) => {
-              setSelectedPlace(place)
-              setStep('movie')
-            }}
-          />
-        )}
-        {step === 'movie' && (
-          <MoviePickerModal
-            key="movie"
-            onConfirm={(movie) => {
-              setSelectedMovie(movie)
-              setStep('done')
-            }}
-          />
-        )}
-        {step === 'done' &&
-          selectedDate &&
-          selectedTime &&
-          selectedFood &&
-          selectedPlace &&
-          selectedMovie && (
-          <SuccessModal
-            key="done"
-            date={selectedDate}
-            time={selectedTime}
-            food={selectedFood}
-            place={selectedPlace}
-            movie={selectedMovie}
-          />
-        )}
-      </div>
-    </div> */
-
-    <>
-      <TextForKids />
-    </>
-  )
+  <div className="song-lyrics">
+    {song?.verses.map((verse, index) => (
+      <p className="song-verse" key={index}>
+        {verse}
+      </p>
+    ))}
+  </div>
+  <hr />
+</article>
+);
 }
 
-export default App
+function App() {
+return (
+<main className="songs-container">
+{songs.map((song, index) => (
+<Song song={song} key={index} />
+))}
+</main>
+);
+}
+
+export default App;
